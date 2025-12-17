@@ -1,0 +1,28 @@
+.input-form {
+    margin-bottom: 2rem;
+}
+
+.input-wrapper textarea {
+    width: 100%;
+    padding: 1rem;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+}
+
+.input-wrapper textarea:focus {
+    border-color: var(--accent);
+}
+
+.form-footer {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+}

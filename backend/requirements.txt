@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+pydantic
+python-dotenv
+openai
+langchain
+langchain-openai
+beautifulsoup4
+requests
+youtube-transcript-api
+google-api-python-client
+tavily-python
+pytest
+httpx

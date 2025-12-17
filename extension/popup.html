@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      width: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      padding: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 18px;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn:hover { background: #2563eb; }
+    .btn:disabled { opacity: 0.7; cursor: wait; }
+    
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 16px;
+    }
+    .hidden { display: none; }
+    
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge-success { background: #22c55e20; color: #22c55e; border: 1px solid #22c55e; }
+    .badge-warning { background: #eab30820; color: #eab308; border: 1px solid #eab308; }
+    .badge-danger { background: #ef444420; color: #ef4444; border: 1px solid #ef4444; }
+    
+    .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .claim { font-style: italic; font-size: 14px; margin-bottom: 12px; }
+    .bar-bg { height: 6px; background: #334155; border-radius: 3px; overflow: hidden; margin: 8px 0; }
+    .bar-fill { height: 100%; width: 0%; transition: width 0.5s; background: #22c55e; }
+    
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { background: #334155; margin-bottom: 8px; padding: 8px; border-radius: 4px; font-size: 12px; }
+    a { color: #3b82f6; text-decoration: none; }
+    .error { color: #ef4444; text-align: center; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <!-- Icon placeholder -->
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+        <rect x="2" y="2" width="20" height="20" rx="2" />
+        <path d="M12 2v20" />
+        <path d="M2 12h20" />
+      </svg>
+      <h1>Truth Lense</h1>
+    </div>
+
+    <div id="initial-state">
+      <p style="color: #94a3b8; font-size: 13px; margin-bottom: 12px;">
+        Analyze the current page for factual claims.
+      </p>
+      <button id="analyze-btn" class="btn">Verify Page</button>
+    </div>
+
+    <div id="loading" class="hidden" style="text-align: center; padding: 20px;">
+      <div style="margin-bottom: 8px;">Analyzing...</div>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+
+    <div id="result" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+        <div>
+          <div class="label">CLAIM</div>
+          <div id="claim-text" class="claim"></div>
+        </div>
+        <div id="verdict-badge" class="badge"></div>
+      </div>
+
+      <div class="label">CONFIDENCE</div>
+      <div class="bar-bg">
+        <div id="confidence-bar" class="bar-fill"></div>
+      </div>
+      
+      <div class="label" style="margin-top: 12px;">EXPLANATION</div>
+      <div id="short-expl" style="font-size: 13px; margin-bottom: 8px;"></div>
+      
+      <div class="label" style="margin-top: 12px;">EVIDENCE</div>
+      <ul id="evidence-list"></ul>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
